@@ -30,6 +30,7 @@
   nav .brand-logo{height:34px;width:auto;display:block}
   @media(max-width:600px){nav .brand-logo{height:28px}}
   nav .links{display:flex;gap:30px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:400}
+  @media(min-width:1025px){nav .links{white-space:nowrap;gap:clamp(12px,1.5vw,26px);font-size:clamp(11px,.9vw,12.5px);letter-spacing:.06em}}
   nav .links a{color:var(--text);transition:.2s;text-shadow:0 1px 6px rgba(0,0,0,.5)}nav .links a:hover{color:var(--gold)}
   nav .burger{display:none;background:none;border:none;outline:none;-webkit-tap-highlight-color:transparent;cursor:pointer;padding:0;width:40px;height:32px;position:relative;z-index:102}
   nav .burger:focus,nav .burger:focus-visible{outline:none}
@@ -168,7 +169,7 @@
   <div class="links" id="navLinks">
     <a href="/">Home</a><a href="brand.html">Brand</a><a href="services.html">Services</a>
     <a href="membership.html">GrandLab Membership Club</a><a href="app.html">GrandLab App</a><a href="faqs.html">FAQs</a><a href="reviews.html">Reviews</a>
-    <a href="about.html">About Us</a><a href="contact.html">Contact Us</a>
+    <a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="careers.html">Careers</a>
   </div>
   <button class="burger" id="burgerBtn" onclick="toggleNav()" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>

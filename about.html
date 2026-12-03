@@ -325,5 +325,17 @@
     if(ev) send(ev);
   }catch(e){}},true);
 }catch(e){}})();</script>
+<script>/* WhatsApp enquiry tag: every WhatsApp button opens a ready message that ends with a code, so a chat can be told apart as coming from this website. */
+(function(){try{
+  function tag(e){try{
+    var t=e.target;if(!t||!t.closest)return;var a=t.closest("a[href]");if(!a)return;
+    var h=a.getAttribute("href")||"";
+    if(!/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(h)||/[?&]text=/i.test(h))return;
+    var p=(location.pathname||"/").replace(/\.html$/,"").replace(/^\/+|\/+$/g,"")||"home";if(p==="index")p="home";var c=/^careers/.test(p);
+    var m=c?"Hi Grandlab, I'd like to ask about a job. (Site-Careers: "+p+")":"Hi Grandlab, I'd like to enquire. (Site-Enquiry: "+p+")";
+    a.setAttribute("href",h+(h.indexOf("?")<0?"?":"&")+"text="+encodeURIComponent(m));
+  }catch(x){}}
+  document.addEventListener("click",tag,true);document.addEventListener("auxclick",tag,true);
+}catch(x){}})();</script>
 </body>
 </html>

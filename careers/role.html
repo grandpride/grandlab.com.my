@@ -261,7 +261,7 @@ function jsonLd(x){
 function form(x,exp,consent){
   const opts='<option value="">Choose…</option>'+exp.map(e=>'<option value="'+esc(e.value)+'">'+esc(e.label)+"</option>").join("");
   return '<section class="apply" id="apply"><h2>Apply for this role</h2><p class="sub">Takes about two minutes. We will contact you on the mobile number you give us.</p>'+
-   '<form id="af" novalidate autocomplete="on">'+
+   '<form id="af" data-t="apply" novalidate autocomplete="on">'+
    '<div class="row2"><div class="f"><label for="fn">First name</label><input id="fn" name="given-name" autocomplete="given-name" maxlength="60" required></div><div class="f"><label for="ln">Last name</label><input id="ln" name="family-name" autocomplete="family-name" maxlength="60" required></div></div>'+
    '<div class="row2"><div class="f"><label for="ph">Mobile number</label><input id="ph" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="e.g. 012 345 6789" required></div><div class="f"><label for="em">Email (optional)</label><input id="em" name="email" type="email" autocomplete="email" maxlength="120"></div></div>'+
    '<div class="row2"><div class="f"><label for="ar">Where do you live?</label><input id="ar" name="area" maxlength="120" placeholder="e.g. Subang Jaya" required></div><div class="f"><label for="ex">Experience</label><select id="ex" required>'+opts+"</select></div></div>"+
@@ -290,8 +290,10 @@ function wire(x){
       const r=await fetch(API+"/gl/public/careers/apply",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({slug:slug,first_name:v("fn"),last_name:v("ln"),phone:phone,email:v("em"),area:v("ar"),experience:v("ex"),about:v("ab"),consent:true,ref:ref,path:location.pathname,website:v("wb")})});
       let j=null;try{j=await r.json()}catch(_){}
       if(r.ok&&j&&j.ok===true){
+        try{window.glT&&glT("form","apply:submit")}catch(_){}
         $("#apply").innerHTML='<div class="thanks"><h2>Thank you, '+esc(v("fn"))+'</h2><p class="sub" style="margin-bottom:0">We have your application for '+esc(x.title)+'. If we would like to take it further, we will contact you on the number you gave.</p><p style="margin-top:22px"><a class="btn btn-ghost" href="/careers.html">See other roles</a></p></div>';
         $("#apply").scrollIntoView({behavior:"smooth",block:"center"});return}
+      try{window.glT&&glT("form","apply:error")}catch(_){}
       err.textContent=(j&&j.error)||"We could not send that just now. Please try again in a minute.";
     }catch(_){err.textContent="We could not reach the server. Please check your connection and try again."}
     busy=false;btn.disabled=false;btn.textContent="Send application";
@@ -359,5 +361,6 @@ function wire(x){
   }catch(x){}}
   document.addEventListener("click",tag,true);document.addEventListener("auxclick",tag,true);
 }catch(x){}})();</script>
+<script src="/t.js" defer></script>
 </body>
 </html>

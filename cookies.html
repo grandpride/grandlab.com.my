@@ -184,15 +184,16 @@
   <p>What is stored on your device when you visit this site.</p>
 </header>
 <section class="legal">
-  <div class="upd">Last updated 20 November 2026</div>
+  <div class="upd">Last updated 3 December 2026</div>
 
   <p>This policy explains what is stored on your device when you visit
   <a href="https://www.grandlab.com.my">www.grandlab.com.my</a>.</p>
 
   <h2>The short version</h2>
   <p>This website does not use advertising cookies, tracking pixels or analytics that identify you.
-  We count page views and taps on our contact buttons, but not people. We do not build a profile of your
-  browsing, and we do not share your browsing behaviour with advertisers.</p>
+  We measure how the site is used &mdash; which pages are opened, how far they are read, which buttons are tapped,
+  how fast pages load &mdash; but we measure visits, not people. We do not follow you from one visit to the next,
+  we do not build a profile of your browsing, and we do not share your browsing behaviour with advertisers.</p>
 
   <h2>What is actually used</h2>
 
@@ -224,11 +225,25 @@
   kind was tapped on that page on that date, and nothing else: not the message you go on to write, not the
   number you dial, and nothing about the conversation that follows. What you send us on WhatsApp is covered
   by our <a href="privacy.html">Privacy Notice</a>, not by this count.</p>
-  <p>All of it is stored without a cookie, without any identifier for you or your device, and without your
-  IP address. Nothing in it is linked between one visit and the next, so the figures can tell us that a page
-  was opened or a button was tapped but never who opened or tapped it, and we could not identify you from
-  them even if we wanted to. We use it only to see which of our services people are actually reading about
-  and which pages lead people to get in touch.</p>
+  <p>This simple count is stored without a cookie, without any identifier for you or your device, and without your
+  IP address. Nothing in it is linked between one visit and the next. We use it only to see which of our services
+  people are actually reading about and which pages lead people to get in touch.</p>
+
+  <h3>Measuring how a visit goes</h3>
+  <p>To see how the site works for visitors, each visit gets a random code that your browser keeps only in that
+  browser tab (&ldquo;session storage&rdquo;). It is not a cookie. It is not sent to us by your browser on its own, it is not kept
+  between visits, and it is gone when you close the tab (or after 30 minutes without activity). Its only job is to
+  group the pages of one visit together. Come back tomorrow and it is a new visit with a new code; nothing links the two.</p>
+  <p>For each visit we record: the pages opened and in what order; how long you were active on a page; how far down
+  you scrolled; which buttons and links were tapped (and which contact button &mdash; WhatsApp, phone or directions); that
+  a form was started or sent, but never what you typed in it; which FAQ questions were opened; page errors and how fast
+  the page loaded; whether a page could not be found; which website or advert sent you to us (including any campaign
+  label in the link); your screen size, whether it was a phone, tablet or computer, and the type of device system and browser;
+  your browser language; and a rough place (country, state and city, with a map point rounded to about 10&nbsp;km) that our
+  network provider works out from your connection when the page loads.</p>
+  <p>We do not store your IP address, your name, your phone number or anything you type. We use these figures only to improve
+  the site and to see which pages and adverts lead people to get in touch. If your browser sends &ldquo;Do Not Track&rdquo; or
+  &ldquo;Global Privacy Control&rdquo;, this measurement is switched off. Visit records are deleted after about 13 months.</p>
 
   <h2>The GrandLab app</h2>
   <p>The GrandLab customer app stores your login session and app preferences on your device so that you stay
@@ -240,7 +255,7 @@
   administration pages.</p>
 
   <h2>If this changes</h2>
-  <p>The counting described above is the only measurement we do, and this policy was updated when
+  <p>The counting and visit measurement described above is the only measurement we do, and this policy was updated when
   it was introduced. If we ever add analytics or advertising tools that identify visitors, follow them
   between sites, or share their behaviour with anyone else, we will update this policy again and, where
   required, ask for your consent before those tools are used.</p>
@@ -396,5 +411,6 @@
   }catch(x){}}
   document.addEventListener("click",tag,true);document.addEventListener("auxclick",tag,true);
 }catch(x){}})();</script>
+<script src="/t.js" defer></script>
 </body>
 </html>

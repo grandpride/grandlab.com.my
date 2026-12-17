@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<title>Book your appointment | Grandlab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Iceland&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0a0a;--card:#111;--gold:#F5C518;--text:#f4f4f0;--muted:#9a9a92;--line:#262622;--bad:#ff6b5e;--ok:#4cd07d}
+body{background:var(--bg);color:var(--text);font-family:'Work Sans',-apple-system,sans-serif;font-weight:400;line-height:1.5;min-height:100vh;padding:0 18px 48px}
+.wrap{max-width:480px;margin:0 auto}
+.logo{display:block;height:34px;margin:26px auto 4px}
+h1{font-family:'Iceland',cursive;font-style:italic;font-weight:500;font-size:34px;text-align:center;margin:10px 0 4px}
+.sub{color:var(--muted);text-align:center;font-size:14px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+.promo{font-size:18px;font-weight:600;color:var(--gold)}.price{margin-top:4px;font-size:15px}.inc{margin-top:8px;color:var(--muted);font-size:13px;white-space:pre-line}
+.when{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.when span{background:#1b1b17;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
+input,select{width:100%;background:#0d0d0d;border:1px solid #34342f;color:var(--text);border-radius:12px;padding:13px 14px;font:inherit;font-size:16px;appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,#9a9a92 50%),linear-gradient(135deg,#9a9a92 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+select:disabled,input:disabled{opacity:.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #34342f;background:#0d0d0d;color:var(--text);border-radius:999px;padding:9px 16px;font:inherit;font-size:15px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--gold);color:#111;border-color:var(--gold);font-weight:600}
+.size{margin-top:10px;font-size:14px;color:var(--muted)}.size b{color:var(--gold)}
+.err{color:var(--bad);font-size:14px;margin:14px 0 0;min-height:20px}
+.btn{width:100%;margin-top:14px;background:var(--gold);color:#111;border:0;border-radius:14px;padding:15px;font:inherit;font-size:17px;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.6}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.done{text-align:center;padding:30px 10px}.done .tick{font-size:54px;color:var(--ok)}.done h2{font-family:'Iceland',cursive;font-size:30px;margin:8px 0}
+.note{color:var(--muted);font-size:13px;text-align:center;margin-top:18px}
+a{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="logo" src="GRANDLAB_LOGO_HORIZON.png" alt="Grandlab">
+  <div id="app"><p class="sub">Loading…</p></div>
+  <p class="note">Grandlab Detailing · PJS 13, Petaling Jaya</p>
+</div>
+<script>
+(function(){
+var API="https://gl-api.jimmykuek94.workers.dev";
+var T=new URLSearchParams(location.search).get("t")||"";
+var app=document.getElementById("app");
+var st={info:null,type:"",brand:"",model:"",busy:false};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function nice(d){var p=String(d).split("-");if(p.length!==3)return d;var D=new Date(p[0]+"-"+p[1]+"-"+p[2]+"T00:00:00");var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],W=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];return W[D.getDay()]+", "+(+p[2])+" "+M[+p[1]-1]+" "+p[0]}
+function msg(h,body){app.innerHTML='<h1>'+esc(h)+'</h1><p class="sub">'+esc(body)+'</p><p class="note"><a href="https://wa.me/60129384313?text='+encodeURIComponent("Hi Grandlab, I need help with my booking link (Site-Enquiry: booking-link)")+'" rel="noopener">WhatsApp us</a></p>'}
+function brands(){var s={};st.info.cars.forEach(function(c){if(!st.type||c[2]===st.type)s[c[0]]=1});return Object.keys(s).sort()}
+function models(){return st.info.cars.filter(function(c){return c[0]===st.brand&&(!st.type||c[2]===st.type)})}
+function sizeOf(){if(st.brand==="__other")return st.type;var m=models().filter(function(c){return c[1]===st.model})[0];return m?m[2]:""}
+function render(){
+  var i=st.info,b=brands(),ms=st.brand&&st.brand!=="__other"?models():[];
+  var h='<h1>Book your appointment</h1><p class="sub">Fill in your details and tap OK. We will confirm on WhatsApp.</p>';
+  h+='<div class="card"><div class="promo">'+esc(i.promo)+'</div>'+(i.price?'<div class="price">'+esc(i.price)+'</div>':'')+(i.includes?'<div class="inc">'+esc(i.includes)+'</div>':'')+'<div class="when"><span>'+esc(nice(i.date))+'</span><span>'+esc(i.slot)+'</span></div></div>';
+  h+='<form class="card" id="f" novalidate autocomplete="on">';
+  h+='<label for="name" style="margin-top:0">Full name</label><input id="name" name="name" autocomplete="name" maxlength="80">';
+  h+='<label for="phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="012 345 6789">';
+  h+='<label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="80">';
+  h+='<label>Car type</label><div class="chips" id="types">'+i.car_types.map(function(t){return '<button type="button" class="chip" data-t="'+esc(t)+'" aria-pressed="'+(st.type===t)+'">'+esc(t)+'</button>'}).join("")+'</div>';
+  h+='<label for="brand">Car brand</label><select id="brand" '+(st.type?'':'disabled')+'><option value="">'+(st.type?'Choose brand':'Choose car type first')+'</option>'+b.map(function(x){return '<option'+(st.brand===x?' selected':'')+'>'+esc(x)+'</option>'}).join("")+'<option value="__other"'+(st.brand==="__other"?' selected':'')+'>Others (not in the list)</option></select>';
+  if(st.brand==="__other"){h+='<label for="other">Your car brand and model</label><input id="other" maxlength="60" placeholder="For example: Brand and model">'}
+  else{h+='<label for="model">Car model</label><select id="model" '+(st.brand?'':'disabled')+'><option value="">'+(st.brand?'Choose model':'Choose brand first')+'</option>'+ms.map(function(c){return '<option'+(st.model===c[1]?' selected':'')+'>'+esc(c[1])+'</option>'}).join("")+'</select>'}
+  var sz=sizeOf();h+='<div class="size" id="size">'+(sz?'Car size: <b>'+esc(sz)+'</b>':'')+'</div>';
+  h+='<label for="plate">Number plate</label><input id="plate" name="plate" autocapitalize="characters" autocomplete="off" maxlength="20" placeholder="For example: ABC1234">';
+  h+='<input class="hp" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">';
+  h+='<div class="err" id="err" role="alert"></div><button class="btn" id="ok" type="submit">OK</button></form>';
+  var keep={};["name","phone","email","plate","other"].forEach(function(k){var e=document.getElementById(k);if(e)keep[k]=e.value});
+  app.innerHTML=h;
+  Object.keys(keep).forEach(function(k){var e=document.getElementById(k);if(e)e.value=keep[k]});
+  Array.prototype.forEach.call(document.querySelectorAll("#types .chip"),function(c){c.onclick=function(){st.type=c.getAttribute("data-t");st.brand="";st.model="";render()}});
+  var be=document.getElementById("brand");be.onchange=function(){st.brand=be.value;st.model="";render()};
+  var me=document.getElementById("model");if(me)me.onchange=function(){st.model=me.value;document.getElementById("size").innerHTML=sizeOf()?'Car size: <b>'+esc(sizeOf())+'</b>':''};
+  document.getElementById("f").onsubmit=submit;
+}
+function val(id){var e=document.getElementById(id);return e?e.value.trim():""}
+function submit(ev){ev.preventDefault();if(st.busy)return;var err=document.getElementById("err");err.textContent="";
+  if(val("name").length<2){err.textContent="Please write your name.";return}
+  if(val("phone").replace(/\D/g,"").length<7){err.textContent="Please write your phone number.";return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(val("email"))){err.textContent="Please write a correct email.";return}
+  if(!st.type){err.textContent="Please choose your car type.";return}
+  var body={name:val("name"),phone:val("phone"),email:val("email"),plate:val("plate").replace(/[\s.]/g,"").toUpperCase(),website:val("website")};
+  if(st.brand==="__other"){if(val("other").length<2){err.textContent="Please write your car brand and model.";return}body.other_car=val("other");body.car_type=st.type}
+  else{if(!st.brand||!st.model){err.textContent="Please choose your car brand and model, or choose Others.";return}body.brand=st.brand;body.model=st.model}
+  if(!/^[A-Z0-9-]{2,17}$/.test(body.plate)){err.textContent="Please write your number plate, letters and numbers only.";return}
+  st.busy=true;var btn=document.getElementById("ok");btn.disabled=true;btn.textContent="Sending…";
+  fetch(API+"/gl/public/booklink/"+encodeURIComponent(T),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),credentials:"omit"})
+   .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok,status:r.status,j:j}})})
+   .then(function(r){st.busy=false;
+     if(r.ok&&r.j&&r.j.ok){app.innerHTML='<div class="done"><div class="tick">✓</div><h2>Thank you</h2><p class="sub">Your appointment for <b>'+esc(r.j.promo||st.info.promo)+'</b> on '+esc(nice(r.j.date||st.info.date))+' at '+esc(r.j.slot||st.info.slot)+' is saved.<br>We will send you a confirmation on WhatsApp.</p></div>';return}
+     if(r.status===410||r.status===404){msg("This link is closed",(r.j&&r.j.error)||"Please WhatsApp us.");return}
+     btn.disabled=false;btn.textContent="OK";err.textContent=(r.j&&r.j.error)||"Something went wrong. Please try again."})
+   .catch(function(){st.busy=false;btn.disabled=false;btn.textContent="OK";err.textContent="No connection. Please check your internet and try again."});
+}
+if(!/^[a-z0-9]{12,40}$/.test(T)){msg("This link is not valid","Please ask Grandlab for a new link.");return}
+fetch(API+"/gl/public/booklink/"+encodeURIComponent(T),{credentials:"omit"}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok,j:j}})})
+ .then(function(r){if(r.ok&&r.j&&r.j.ok){st.info=r.j;render()}else msg("This link is closed",(r.j&&r.j.error)||"Please ask Grandlab for a new link.")})
+ .catch(function(){msg("No connection","Please check your internet and open the link again.")});
+})();
+</script>
+</body>
+</html>

@@ -54,8 +54,8 @@ var st={info:null,type:"",brand:"",model:"",busy:false};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function nice(d){var p=String(d).split("-");if(p.length!==3)return d;var D=new Date(p[0]+"-"+p[1]+"-"+p[2]+"T00:00:00");var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],W=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];return W[D.getDay()]+", "+(+p[2])+" "+M[+p[1]-1]+" "+p[0]}
 function msg(h,body){app.innerHTML='<h1>'+esc(h)+'</h1><p class="sub">'+esc(body)+'</p><p class="note"><a href="https://wa.me/60129384313?text='+encodeURIComponent("Hi Grandlab, I need help with my booking link (Site-Enquiry: booking-link)")+'" rel="noopener">WhatsApp us</a></p>'}
-function brands(){var s={};st.info.cars.forEach(function(c){if(!st.type||c[2]===st.type)s[c[0]]=1});return Object.keys(s).sort()}
-function models(){return st.info.cars.filter(function(c){return c[0]===st.brand&&(!st.type||c[2]===st.type)})}
+function brands(){var s={};st.info.cars.forEach(function(c){s[c[0]]=1});return Object.keys(s).sort()}
+function models(){return st.info.cars.filter(function(c){return c[0]===st.brand})}
 function sizeOf(){if(st.brand==="__other")return st.type;var m=models().filter(function(c){return c[1]===st.model})[0];return m?m[2]:""}
 function render(){
   var i=st.info,b=brands(),ms=st.brand&&st.brand!=="__other"?models():[];
@@ -65,9 +65,8 @@ function render(){
   h+='<label for="name" style="margin-top:0">Full name</label><input id="name" name="name" autocomplete="name" maxlength="80">';
   h+='<label for="phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="012 345 6789">';
   h+='<label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="80">';
-  h+='<label>Car type</label><div class="chips" id="types">'+i.car_types.map(function(t){return '<button type="button" class="chip" data-t="'+esc(t)+'" aria-pressed="'+(st.type===t)+'">'+esc(t)+'</button>'}).join("")+'</div>';
-  h+='<label for="brand">Car brand</label><select id="brand" '+(st.type?'':'disabled')+'><option value="">'+(st.type?'Choose brand':'Choose car type first')+'</option>'+b.map(function(x){return '<option'+(st.brand===x?' selected':'')+'>'+esc(x)+'</option>'}).join("")+'<option value="__other"'+(st.brand==="__other"?' selected':'')+'>Others (not in the list)</option></select>';
-  if(st.brand==="__other"){h+='<label for="other">Your car brand and model</label><input id="other" maxlength="60" placeholder="For example: Brand and model">'}
+  h+='<label for="brand">Car brand</label><select id="brand"><option value="">Choose brand</option>'+b.map(function(x){return '<option'+(st.brand===x?' selected':'')+'>'+esc(x)+'</option>'}).join("")+'<option value="__other"'+(st.brand==="__other"?' selected':'')+'>Others (not in the list)</option></select>';
+  if(st.brand==="__other"){h+='<label for="other">Your car brand and model</label><input id="other" maxlength="60" placeholder="For example: Brand and model"><label>Car type</label><div class="chips" id="types">'+i.car_types.map(function(t){return '<button type="button" class="chip" data-t="'+esc(t)+'" aria-pressed="'+(st.type===t)+'">'+esc(t)+'</button>'}).join("")+'</div>'}
   else{h+='<label for="model">Car model</label><select id="model" '+(st.brand?'':'disabled')+'><option value="">'+(st.brand?'Choose model':'Choose brand first')+'</option>'+ms.map(function(c){return '<option'+(st.model===c[1]?' selected':'')+'>'+esc(c[1])+'</option>'}).join("")+'</select>'}
   var sz=sizeOf();h+='<div class="size" id="size">'+(sz?'Car size: <b>'+esc(sz)+'</b>':'')+'</div>';
   h+='<label for="plate">Number plate</label><input id="plate" name="plate" autocapitalize="characters" autocomplete="off" maxlength="20" placeholder="For example: ABC1234">';
@@ -76,7 +75,7 @@ function render(){
   var keep={};["name","phone","email","plate","other"].forEach(function(k){var e=document.getElementById(k);if(e)keep[k]=e.value});
   app.innerHTML=h;
   Object.keys(keep).forEach(function(k){var e=document.getElementById(k);if(e)e.value=keep[k]});
-  Array.prototype.forEach.call(document.querySelectorAll("#types .chip"),function(c){c.onclick=function(){st.type=c.getAttribute("data-t");st.brand="";st.model="";render()}});
+  Array.prototype.forEach.call(document.querySelectorAll("#types .chip"),function(c){c.onclick=function(){st.type=c.getAttribute("data-t");render()}});
   var be=document.getElementById("brand");be.onchange=function(){st.brand=be.value;st.model="";render()};
   var me=document.getElementById("model");if(me)me.onchange=function(){st.model=me.value;document.getElementById("size").innerHTML=sizeOf()?'Car size: <b>'+esc(sizeOf())+'</b>':''};
   document.getElementById("f").onsubmit=submit;
@@ -86,9 +85,8 @@ function submit(ev){ev.preventDefault();if(st.busy)return;var err=document.getEl
   if(val("name").length<2){err.textContent="Please write your name.";return}
   if(val("phone").replace(/\D/g,"").length<7){err.textContent="Please write your phone number.";return}
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(val("email"))){err.textContent="Please write a correct email.";return}
-  if(!st.type){err.textContent="Please choose your car type.";return}
   var body={name:val("name"),phone:val("phone"),email:val("email"),plate:val("plate").replace(/[\s.]/g,"").toUpperCase(),website:val("website")};
-  if(st.brand==="__other"){if(val("other").length<2){err.textContent="Please write your car brand and model.";return}body.other_car=val("other");body.car_type=st.type}
+  if(st.brand==="__other"){if(val("other").length<2){err.textContent="Please write your car brand and model.";return}if(!st.type){err.textContent="Please choose your car type.";return}body.other_car=val("other");body.car_type=st.type}
   else{if(!st.brand||!st.model){err.textContent="Please choose your car brand and model, or choose Others.";return}body.brand=st.brand;body.model=st.model}
   if(!/^[A-Z0-9-]{2,17}$/.test(body.plate)){err.textContent="Please write your number plate, letters and numbers only.";return}
   st.busy=true;var btn=document.getElementById("ok");btn.disabled=true;btn.textContent="Sending…";

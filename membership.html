@@ -10,9 +10,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The GrandLab Membership Club — Bronze, Gold and Platinum tiers with premium privileges, rebates and rewards.">
+<meta name="description" content="GrandLab Subscription Plans — Bathe Lite, Bathe Plus, Signature and Prestige. Proper care for your car every month, from RM 99 a month.">
 <title>Membership Club — GrandLab</title>
-<meta name="description" content="The GrandLab brand — our customers, our people, our products and our facility in Petaling Jaya.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Iceland&family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://db.grandlab.com.my" crossorigin>
@@ -130,8 +129,6 @@
   .mb-intro h1{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(30px,5.5vw,56px);margin-bottom:20px}
   .mb-intro p{color:var(--muted);font-size:clamp(15px,2vw,17px);line-height:1.8}
 
-  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,30px);max-width:1200px;margin:0 auto;padding:0 6vw clamp(40px,6vw,70px);align-items:start}
-  @media(max-width:1024px){.tiers{display:flex;grid-template-columns:none;max-width:100%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 6vw clamp(30px,5vw,50px);scrollbar-width:none}.tiers::-webkit-scrollbar{display:none}.tier{scroll-snap-align:center;flex:0 0 84%;max-width:340px}}
   .tier{position:relative;background:linear-gradient(180deg,#161613,#0e0e0c);border:1px solid #2a2a24;border-radius:10px;overflow:hidden;transition:.3s}
   .tier:hover{border-color:var(--gold);transform:translateY(-4px)}
   .tier.feature{border-color:var(--gold);box-shadow:0 20px 50px rgba(0,0,0,.5)}
@@ -186,6 +183,46 @@
 
   .tier-dots{display:none}
   @media(max-width:1024px){.tier-dots{display:flex;justify-content:center;gap:8px;margin:-20px 0 40px}.tier-dots span{width:8px;height:8px;border-radius:50%;background:#333;transition:.2s}.tier-dots span.on{background:var(--gold);width:22px;border-radius:4px}}
+
+  /* Subscription plans (Dec 2026) */
+  .tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.6vw,22px);max-width:1280px;margin:0 auto;padding:12px 4vw clamp(40px,6vw,70px);align-items:stretch}
+  @media(max-width:1180px){.tiers{display:flex;grid-template-columns:none;max-width:100%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:14px 6vw clamp(30px,5vw,50px);scrollbar-width:none}.tiers::-webkit-scrollbar{display:none}.tier{scroll-snap-align:center;flex:0 0 84%;max-width:340px}}
+  @media(max-width:1180px){.tier-dots{display:flex;justify-content:center;gap:8px;margin:-20px 0 40px}.tier-dots span{width:8px;height:8px;border-radius:50%;background:#333;transition:.2s}.tier-dots span.on{background:var(--gold);width:22px;border-radius:4px}}
+  .tier{display:flex;flex-direction:column}
+  .tier .body{display:flex;flex-direction:column;flex:1}
+  .tier ul{flex:1}
+  .tier .ribbon{position:absolute;top:0;left:50%;transform:translateX(-50%);background:var(--gold);color:#0a0a0a;font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;padding:5px 14px;border-radius:0 0 6px 6px}
+  .tier.feature .cap{padding-top:40px}
+  .tier .badge{letter-spacing:.14em;font-size:11px}
+  .tier .price .amt small{font-family:var(--sans);font-style:normal;font-weight:400;font-size:14px;color:var(--muted)}
+  .tier .price .sub{display:block;margin-top:4px;font-size:12.5px;color:var(--muted)}
+  .tier .worth{text-align:center;font-size:13px;color:var(--gold);margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid #23231d}
+  .tier .worth b{font-weight:600}
+  .tier .gift{display:flex;gap:12px;align-items:flex-start;margin-top:18px;padding:14px;border:1px solid #2f2a14;background:rgba(245,197,24,.06);border-radius:8px;font-size:13.5px;color:#e6e6df;line-height:1.5}
+  .tier .gift i{color:var(--gold);font-size:20px;margin-top:2px}
+  .tier .gift span{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:2px;font-weight:600}
+  .tier .pick{display:block;text-align:center;margin-top:20px;padding:13px 16px;border-radius:2px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;border:1px solid rgba(255,255,255,.3);color:var(--text);transition:.25s}
+  .tier .pick:hover{border-color:var(--gold);color:var(--gold)}
+  .tier.feature .pick{background:var(--gold);color:#0a0a0a;border-color:var(--gold)}
+  .tier.feature .pick:hover{background:#ffd94a;color:#0a0a0a}
+  .mp-details{max-width:1200px;margin:0 auto;padding:clamp(20px,4vw,50px) 4vw clamp(30px,5vw,50px)}
+  .mp-details h2{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(26px,3.6vw,40px);text-align:center;margin-bottom:8px}
+  .mp-lead{text-align:center;color:var(--muted);font-size:14px;margin-bottom:26px}
+  .mp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #2a2a24;border-radius:10px;background:#0e0e0c}
+  .mp-table{width:100%;border-collapse:separate;border-spacing:0;min-width:760px;font-size:14px}
+  .mp-table th,.mp-table td{padding:13px 16px;text-align:center;border-bottom:1px solid #1c1c17;color:#d8d8d2;vertical-align:middle;line-height:1.45}
+  .mp-table thead th{position:sticky;top:0;background:#161613;font-family:var(--serif);font-style:italic;font-weight:500;font-size:20px;color:#fff;border-bottom:1px solid #2a2a24}
+  .mp-table thead th em{display:block;font-family:var(--sans);font-style:normal;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .mp-table tbody th[scope=row]{text-align:left;font-weight:500;color:#fff;position:sticky;left:0;background:#0e0e0c;min-width:190px;z-index:1}
+  .mp-table tbody th small{display:block;font-weight:300;font-size:12px;color:var(--muted);margin-top:1px}
+  .mp-table tr.sec th{text-align:left;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;background:#13130f;padding:14px 16px}
+  .mp-table td.ck{color:var(--gold);font-size:18px}
+  @media(max-width:600px){.mp-table{min-width:640px;font-size:13px}.mp-table tbody th[scope=row]{min-width:128px}.mp-table th,.mp-table td{padding:11px 10px}.mp-table thead th{font-size:17px}}
+  .mp-table tbody tr:last-child th,.mp-table tbody tr:last-child td{border-bottom:none}
+  .mp-circle{padding:0 6vw clamp(40px,6vw,70px)}
+  .mp-circle-in{max-width:820px;margin:0 auto;text-align:center;border:1px solid #2f2a14;background:rgba(245,197,24,.05);border-radius:12px;padding:clamp(26px,4vw,44px)}
+  .mp-circle-in .eyebrow2{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-weight:600}
+  .mp-circle-in p{color:#d8d8d2;font-size:clamp(14.5px,1.8vw,16.5px);line-height:1.85}
 </style>
 
 <link rel="canonical" href="https://www.grandlab.com.my/membership.html">
@@ -194,11 +231,11 @@
 <meta property="og:locale" content="en_MY">
 <meta property="og:url" content="https://www.grandlab.com.my/membership.html">
 <meta property="og:title" content="Membership Club — GrandLab">
-<meta property="og:description" content="The GrandLab Membership Club — Bronze, Gold and Platinum tiers with premium privileges, rebates and rewards.">
+<meta property="og:description" content="GrandLab Subscription Plans — Bathe Lite, Bathe Plus, Signature and Prestige. Proper care for your car every month, from RM 99 a month.">
 <meta property="og:image" content="https://gl-api.jimmykuek94.workers.dev/gl/files/gl/storage/gl-images/site-1785409074636-4e12.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Membership Club — GrandLab">
-<meta name="twitter:description" content="The GrandLab Membership Club — Bronze, Gold and Platinum tiers with premium privileges, rebates and rewards.">
+<meta name="twitter:description" content="GrandLab Subscription Plans — Bathe Lite, Bathe Plus, Signature and Prestige. Proper care for your car every month, from RM 99 a month.">
 <meta name="twitter:image" content="https://gl-api.jimmykuek94.workers.dev/gl/files/gl/storage/gl-images/site-1785409074636-4e12.webp">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://www.grandlab.com.my/membership.html", "name": "Membership Club — GrandLab", "isPartOf": {"@id": "https://www.grandlab.com.my/#website"}, "about": {"@id": "https://www.grandlab.com.my/#business"}, "publisher": {"@id": "https://www.grandlab.com.my/#business"}}</script>
 </head>
@@ -217,94 +254,78 @@
 
 <header class="mb-intro">
   <div class="eyebrow2">GrandLab Membership Club</div>
-  <h1 data-c="mb_title">Membership Club</h1>
-  <p data-c="mb_intro">Join the GrandLab Membership Club and enjoy premium privileges, generous rebates and priority service across all our locations. Choose the tier that suits you.</p>
+  <h1>Subscription Plans</h1>
+  <p>Proper care for your car, every month &mdash; from just RM 3.30 a day. Pick a plan, and we look after the rest.</p>
 </header>
 
 <section style="padding:0">
   <div class="tiers">
-  <div class="tier" id="tier1">
+  <div class="tier" id="plan1">
+    
     <div class="cap">
-      <div class="badge" data-c="mb1_badge">Tier</div>
-      <div class="tname" data-c="mb1_name">Tier 1</div>
-      <div class="tsub" data-c="mb1_sub">Membership</div>
+      <div class="badge">Essential care</div>
+      <div class="tname">Bathe Lite</div>
     </div>
     <div class="price">
-      <span class="lbl">Price</span>
-      <span class="amt" data-c="mb1_price">RM 0</span>
+      <span class="amt">RM 99<small> / month</small></span>
+      <span class="sub">RM 3.30 a day &middot; 6-month minimum</span>
     </div>
     <div class="body">
-      <div class="sec-h">Privileges</div>
-      <ul id="mb1priv"></ul>
-      <div class="sec-h">Rebates</div>
-      <div class="rebate"><span>GL Products</span><b data-c="mb1_reb_products">—</b></div>
-      <div class="rebate"><span>GL Services</span><b data-c="mb1_reb_services">—</b></div>
-      <div class="rebate"><span>GP Services</span><b data-c="mb1_reb_gp">—</b></div>
-      <div class="sec-h">Birthday Rewards</div>
-      <ul id="mb1bday"></ul>
-      <div class="meta">
-        <div class="mrow"><span>Min reload</span><b data-c="mb1_reload">—</b></div>
-        <div class="mrow"><span>Plate changes</span><b data-c="mb1_plate">—</b></div>
-        <div class="mrow"><span>Validity</span><b data-c="mb1_validity">—</b></div>
-        <div class="mrow"><span>Maximum cars</span><b data-c="mb1_maxcar">—</b></div>
-      </div>
-      <div class="redeem" data-c="mb1_redeem"></div>
+      <div class="worth">Worth about <b>RM 212</b> of services every month</div>
+      <ul><li>3 Bathe Essence washes a month</li><li>2 Grand Signature Washes a year</li><li>Free Grand Signature Wash in your birthday month</li><li>5% off all other services</li><li>Free car check report every visit</li><li>Refreshments at the Grandpride Lounge</li><li>Invitations to members' evenings</li></ul>
+      <div class="gift"><i class="ti ti-gift"></i><div><span>Welcome gift</span>Dr.Fresh Anti-Bacteria treatment</div></div>
+      <a class="pick" href="https://wa.me/60129384313?text=Hi%20Grandlab%2C%20I%27d%20like%20to%20join%20the%20Bathe%20Lite%20plan%20%28RM%2099%20a%20month%29.%20%28Site-Enquiry%3A%20membership%29" target="_blank" rel="noopener">Join Bathe Lite</a>
     </div>
   </div>
-  <div class="tier feature" id="tier2">
+  <div class="tier" id="plan2">
+    
     <div class="cap">
-      <div class="badge" data-c="mb2_badge">Tier</div>
-      <div class="tname" data-c="mb2_name">Tier 2</div>
-      <div class="tsub" data-c="mb2_sub">Membership</div>
+      <div class="badge">Everything in Lite, plus</div>
+      <div class="tname">Bathe Plus</div>
     </div>
     <div class="price">
-      <span class="lbl">Price</span>
-      <span class="amt" data-c="mb2_price">RM 0</span>
+      <span class="amt">RM 199<small> / month</small></span>
+      <span class="sub">RM 6.63 a day &middot; 6-month minimum</span>
     </div>
     <div class="body">
-      <div class="sec-h">Privileges</div>
-      <ul id="mb2priv"></ul>
-      <div class="sec-h">Rebates</div>
-      <div class="rebate"><span>GL Products</span><b data-c="mb2_reb_products">—</b></div>
-      <div class="rebate"><span>GL Services</span><b data-c="mb2_reb_services">—</b></div>
-      <div class="rebate"><span>GP Services</span><b data-c="mb2_reb_gp">—</b></div>
-      <div class="sec-h">Birthday Rewards</div>
-      <ul id="mb2bday"></ul>
-      <div class="meta">
-        <div class="mrow"><span>Min reload</span><b data-c="mb2_reload">—</b></div>
-        <div class="mrow"><span>Plate changes</span><b data-c="mb2_plate">—</b></div>
-        <div class="mrow"><span>Validity</span><b data-c="mb2_validity">—</b></div>
-        <div class="mrow"><span>Maximum cars</span><b data-c="mb2_maxcar">—</b></div>
-      </div>
-      <div class="redeem" data-c="mb2_redeem"></div>
+      <div class="worth">Worth about <b>RM 351</b> of services every month</div>
+      <ul><li>4 washes a month</li><li>6 Grand Signature Washes a year</li><li>2 Dr.Fresh Anti-Bacteria a year</li><li>10% off all other services</li><li>Rain guarantee</li><li>Priority booking</li><li>Lounge access on visit days</li><li>Exclusive event access</li></ul>
+      <div class="gift"><i class="ti ti-gift"></i><div><span>Welcome gift</span>3 Steps Polish</div></div>
+      <a class="pick" href="https://wa.me/60129384313?text=Hi%20Grandlab%2C%20I%27d%20like%20to%20join%20the%20Bathe%20Plus%20plan%20%28RM%20199%20a%20month%29.%20%28Site-Enquiry%3A%20membership%29" target="_blank" rel="noopener">Join Bathe Plus</a>
     </div>
   </div>
-  <div class="tier" id="tier3">
+  <div class="tier feature" id="plan3">
+    <div class="ribbon">Most popular</div>
     <div class="cap">
-      <div class="badge" data-c="mb3_badge">Tier</div>
-      <div class="tname" data-c="mb3_name">Tier 3</div>
-      <div class="tsub" data-c="mb3_sub">Membership</div>
+      <div class="badge">Everything in Plus, plus</div>
+      <div class="tname">Signature</div>
     </div>
     <div class="price">
-      <span class="lbl">Price</span>
-      <span class="amt" data-c="mb3_price">RM 0</span>
+      <span class="amt">RM 299<small> / month</small></span>
+      <span class="sub">RM 9.97 a day &middot; 12-month minimum</span>
     </div>
     <div class="body">
-      <div class="sec-h">Privileges</div>
-      <ul id="mb3priv"></ul>
-      <div class="sec-h">Rebates</div>
-      <div class="rebate"><span>GL Products</span><b data-c="mb3_reb_products">—</b></div>
-      <div class="rebate"><span>GL Services</span><b data-c="mb3_reb_services">—</b></div>
-      <div class="rebate"><span>GP Services</span><b data-c="mb3_reb_gp">—</b></div>
-      <div class="sec-h">Birthday Rewards</div>
-      <ul id="mb3bday"></ul>
-      <div class="meta">
-        <div class="mrow"><span>Min reload</span><b data-c="mb3_reload">—</b></div>
-        <div class="mrow"><span>Plate changes</span><b data-c="mb3_plate">—</b></div>
-        <div class="mrow"><span>Validity</span><b data-c="mb3_validity">—</b></div>
-        <div class="mrow"><span>Maximum cars</span><b data-c="mb3_maxcar">—</b></div>
-      </div>
-      <div class="redeem" data-c="mb3_redeem"></div>
+      <div class="worth">Worth about <b>RM 632</b> of services every month</div>
+      <ul><li>Covers 2 cars</li><li>A Grand Signature Wash every month</li><li>Interior cleaning once a year</li><li>2 engine bay cleans a year</li><li>15% off all other services</li><li>Free pickup &amp; delivery</li><li>Lounge access, anytime</li><li>Priority on motorsport trips</li></ul>
+      <div class="gift"><i class="ti ti-gift"></i><div><span>Welcome gift</span>5 Steps Polish + Windscreen Coating</div></div>
+      <a class="pick" href="https://wa.me/60129384313?text=Hi%20Grandlab%2C%20I%27d%20like%20to%20join%20the%20Signature%20plan%20%28RM%20299%20a%20month%29.%20%28Site-Enquiry%3A%20membership%29" target="_blank" rel="noopener">Join Signature</a>
+    </div>
+  </div>
+  <div class="tier" id="plan4">
+    
+    <div class="cap">
+      <div class="badge">Everything in Signature, plus</div>
+      <div class="tname">Prestige</div>
+    </div>
+    <div class="price">
+      <span class="amt">RM 499<small> / month</small></span>
+      <span class="sub">RM 16.63 a day &middot; 12-month minimum</span>
+    </div>
+    <div class="body">
+      <div class="worth">Worth about <b>RM 1,078</b> of services every month</div>
+      <ul><li>Covers 3 cars</li><li>8 washes a month</li><li>2 interior cleans &amp; 2 polishes a year</li><li>Headlight restoration &amp; coating top-up</li><li>20% off all other services</li><li>Personal advisor &amp; courtesy car</li><li>VIP events, with a guest</li><li>A supercar experience each year</li></ul>
+      <div class="gift"><i class="ti ti-gift"></i><div><span>Welcome gift</span>5 Steps Polish + Windscreen Coating + GYEON Q2 Cancoat</div></div>
+      <a class="pick" href="https://wa.me/60129384313?text=Hi%20Grandlab%2C%20I%27d%20like%20to%20join%20the%20Prestige%20plan%20%28RM%20499%20a%20month%29.%20%28Site-Enquiry%3A%20membership%29" target="_blank" rel="noopener">Join Prestige</a>
     </div>
   </div>
   </div>
@@ -312,13 +333,66 @@
 
 <div class="tier-dots" id="tierDots" aria-hidden="true"></div>
 
+<section class="mp-details">
+  <h2>Plan details</h2>
+  <p class="mp-lead">Everything each plan includes, side by side. Swipe sideways on your phone.</p>
+  <div class="mp-scroll" tabindex="0" role="region" aria-label="Plan details table">
+  <table class="mp-table">
+    <thead><tr><th></th><th scope="col">Bathe Lite</th><th scope="col">Bathe Plus</th><th scope="col">Signature<em>Most popular</em></th><th scope="col">Prestige</th></tr></thead>
+    <tbody>
+<tr class="sec"><th colspan="5" scope="colgroup">Your plan</th></tr>
+<tr><th scope="row">Monthly price<small>billed by auto-debit</small></th><td>RM 99</td><td>RM 199</td><td>RM 299</td><td>RM 499</td></tr>
+<tr><th scope="row">Minimum commitment</th><td>6 months</td><td>6 months</td><td>12 months</td><td>12 months</td></tr>
+<tr><th scope="row">Cars covered</th><td>1 car</td><td>1 car</td><td>2 cars</td><td>3 cars</td></tr>
+<tr><th scope="row">Most cars on the plan<small>extra cars RM 49 a month each</small></th><td>2 cars</td><td>2 cars</td><td>3 cars</td><td>5 cars</td></tr>
+<tr class="sec"><th colspan="5" scope="colgroup">Care for your car</th></tr>
+<tr><th scope="row">With every wash<small>tyre shine, vacuum, dash wipe, fluid top-up</small></th><td class="ck">&#10003;</td><td class="ck">&#10003;</td><td class="ck">&#10003;</td><td class="ck">&#10003;</td></tr>
+<tr><th scope="row">Bathe Essence washes<small>a month, shared by all cars on the plan</small></th><td>3</td><td>4</td><td>4</td><td>8</td></tr>
+<tr><th scope="row">Grand Signature Wash<small>our full detail wash</small></th><td>2 a year</td><td>6 a year</td><td>12 a year</td><td>12 a year</td></tr>
+<tr><th scope="row">Birthday month</th><td>Free Grand Signature Wash</td><td>Free Grand Signature Wash</td><td>Free Grand Signature Wash</td><td>Free Grand Signature Wash</td></tr>
+<tr><th scope="row">Signature Interior Cleaning</th><td>&mdash;</td><td>&mdash;</td><td>1 a year</td><td>2 a year</td></tr>
+<tr><th scope="row">Dr.Fresh Anti-Bacteria</th><td>&mdash;</td><td>2 a year</td><td>4 a year</td><td>4 a year</td></tr>
+<tr><th scope="row">3 Steps Polish</th><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>2 a year</td></tr>
+<tr><th scope="row">Engine bay clean</th><td>&mdash;</td><td>&mdash;</td><td>2 a year</td><td>4 a year</td></tr>
+<tr><th scope="row">Headlight restoration</th><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>1 a year</td></tr>
+<tr><th scope="row">Coating top-up<small>for cars coated at Grandlab</small></th><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>1 a year</td></tr>
+<tr><th scope="row">Discount on all other services</th><td>5%</td><td>10%</td><td>15%</td><td>20%</td></tr>
+<tr><th scope="row">Extra wash price<small>member price</small></th><td>RM 47</td><td>RM 45</td><td>RM 42</td><td>RM 40</td></tr>
+<tr><th scope="row">Welcome gift<small>unlocked after the 3rd monthly payment</small></th><td>Dr.Fresh Anti-Bacteria treatment</td><td>3 Steps Polish</td><td>5 Steps Polish + Windscreen Coating</td><td>5 Steps Polish + Windscreen Coating + GYEON Q2 Cancoat</td></tr>
+<tr class="sec"><th colspan="5" scope="colgroup">Service and convenience</th></tr>
+<tr><th scope="row">Car check report<small>sent on WhatsApp</small></th><td>Every visit</td><td>Every visit</td><td>Every visit</td><td>Every visit</td></tr>
+<tr><th scope="row">Rain guarantee<small>free rewash if it rains within 48 hours</small></th><td>&mdash;</td><td class="ck">&#10003;</td><td class="ck">&#10003;</td><td class="ck">&#10003;</td></tr>
+<tr><th scope="row">Festive detail offer<small>Raya, CNY, Deepavali</small></th><td class="ck">&#10003;</td><td class="ck">&#10003;</td><td class="ck">&#10003;</td><td class="ck">&#10003;</td></tr>
+<tr><th scope="row">Concierge</th><td>&mdash;</td><td>Priority booking</td><td>Priority booking, pickup &amp; delivery</td><td>Priority booking, pickup &amp; delivery, personal advisor, courtesy car</td></tr>
+<tr><th scope="row">Le Mans Euro Garage &amp; Grandpride<small>member discount on servicing &amp; rental</small></th><td>&mdash;</td><td>5%</td><td>10%</td><td>15%</td></tr>
+<tr><th scope="row">Pause your plan</th><td>1 month a year</td><td>1 month a year</td><td>1 month a year</td><td>1 month a year</td></tr>
+<tr><th scope="row">Refer a friend</th><td>1 month free</td><td>1 month free</td><td>1 month free</td><td>1 month free</td></tr>
+<tr class="sec"><th colspan="5" scope="colgroup">The Grandpride Circle</th></tr>
+<tr><th scope="row">Grandpride Lounge</th><td>Refreshments while you wait</td><td>Access on visit days</td><td>Access, anytime</td><td>Access, anytime + 1 guest</td></tr>
+<tr><th scope="row">Members' evenings &amp; car meets</th><td>Invitation</td><td>Invitation</td><td>Priority invitation</td><td>VIP invitation + 1 guest</td></tr>
+<tr><th scope="row">Exclusive events<small>launches, screenings &amp; private gatherings</small></th><td>&mdash;</td><td class="ck">&#10003;</td><td class="ck">&#10003;</td><td>✓ + 1 guest</td></tr>
+<tr><th scope="row">Motorsport trips &amp; race packages<small>by Grandpride Travel</small></th><td>&mdash;</td><td>&mdash;</td><td>Priority access</td><td>Priority access + member pricing</td></tr>
+<tr><th scope="row">Supercar drive experience<small>Grandpride fleet</small></th><td>&mdash;</td><td>&mdash;</td><td>Member rate</td><td>Member rate + 1 complimentary a year</td></tr>
+<tr><th scope="row">Early access to launches &amp; offers</th><td class="ck">&#10003;</td><td class="ck">&#10003;</td><td class="ck">&#10003;</td><td class="ck">&#10003;</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="mp-circle">
+  <div class="mp-circle-in">
+    <div class="eyebrow2">The Grandpride Circle</div>
+    <p>Every member joins the Grandpride Circle &mdash; access to the Grandpride Lounge, members' evenings, car meets, launches and exclusive events hosted by Grandlab and Grandpride. Higher plans enjoy priority invitations, guest passes, motorsport trips and supercar experiences.</p>
+  </div>
+</section>
+
 <section class="mb-tc">
-  <h2 data-c="mb_tc_title">Terms &amp; Conditions</h2>
-  <ul id="mbTC"></ul>
+  <h2>Good to know</h2>
+  <ul id="mbTC"><li>Billed monthly by auto-debit. Plans can be cancelled with 30 days' notice after the minimum commitment.</li><li>Washes are shared by all cars registered on the plan. Fair use: one wash per car per day. Unused washes and services do not roll over.</li><li>Welcome gift is unlocked after the 3rd monthly payment. Extra washes are charged at the member price shown.</li><li>Rain guarantee: one free Bathe Essence rewash if it rains within 48 hours of a wash.</li><li>A plan may be paused once a year for up to one month; the commitment period extends by the paused month. Refer-a-friend month is credited after your friend's 3rd payment.</li><li>Daily price is the monthly fee divided by 30. 'Worth' is the monthly value of included services at Grandlab's normal prices.</li><li>Lounge, events, courtesy car and supercar experiences are subject to availability and Grandpride terms. Prices are subject to applicable taxes. Terms may change without notice.</li></ul>
 </section>
 
 <section class="mb-cta">
-  <a href="contact.html"><i class="ti ti-crown"></i> Enquire about membership</a>
+  <a href="https://wa.me/60129384313?text=Hi%20Grandlab%2C%20I%27d%20like%20to%20ask%20about%20the%20membership%20plans.%20%28Site-Enquiry%3A%20membership%29" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i> Ask about a plan</a>
 </section>
 
 <footer id="contact">
@@ -415,16 +489,6 @@
         if(u&&String(u).trim()){var url=String(u).replace(/'/g,'');
           if(C['mb_hero_pos']&&String(C['mb_hero_pos']).trim())el.style.backgroundPosition='center '+String(C['mb_hero_pos']).trim();
           var pre=new Image();pre.onload=function(){el.style.backgroundImage="url('"+url+"')";el.classList.add('on');document.body.classList.remove('no-hero');};pre.src=url;}})();
-      // membership lists (privileges, birthday rewards per tier; pipe-separated)
-      [1,2,3].forEach(n=>{
-        const pv=document.getElementById('mb'+n+'priv');
-        if(pv&&C['mb'+n+'_priv']){pv.innerHTML=String(C['mb'+n+'_priv']).split('|').map(x=>x.trim()).filter(Boolean).map(x=>'<li>'+x.replace(/[<>]/g,'')+'</li>').join('');}
-        const bd=document.getElementById('mb'+n+'bday');
-        if(bd&&C['mb'+n+'_bday']){bd.innerHTML=String(C['mb'+n+'_bday']).split('|').map(x=>x.trim()).filter(Boolean).map(x=>'<li>'+x.replace(/[<>]/g,'')+'</li>').join('');}
-      });
-      // T&C list
-      (function(){const tc=document.getElementById('mbTC');
-        if(tc&&C['mb_tc']){tc.innerHTML=String(C['mb_tc']).split('|').map(x=>x.trim()).filter(Boolean).map(x=>'<li>'+x.replace(/[<>]/g,'')+'</li>').join('');}})();
       // --- footer background + logo + copyright ---
       const ft=document.querySelector('footer');
       if(ft&&C.ft_bg){ft.classList.add('has-bg');ft.style.backgroundImage="url('"+C.ft_bg+"')";

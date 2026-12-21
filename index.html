@@ -76,6 +76,15 @@
 
   section{padding:clamp(70px,11vw,130px) 6vw}
   .eyebrow2{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:16px;font-weight:500}
+  /* What we do + why Grandlab (added 21 Dec) */
+  #whatWeDo .wwd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:1080px;margin:8px auto 0;padding:0 6vw;text-align:left}
+  #whatWeDo .wwd-card{display:block;border:1px solid var(--line);background:var(--bg2);padding:22px 22px 20px;color:var(--text);text-decoration:none;transition:.25s}
+  #whatWeDo .wwd-card:hover{border-color:var(--gold-dim)}
+  #whatWeDo .wwd-card h3{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(22px,3vw,28px);line-height:1.15;margin-bottom:10px;color:var(--text)}
+  #whatWeDo .wwd-card p{color:var(--muted);font-size:15px;line-height:1.7;margin:0}
+  #whyGrandlab ul{list-style:none;max-width:680px;margin:0 auto 6px;padding:0 6vw;text-align:left}
+  #whyGrandlab li{color:var(--muted);font-size:clamp(15px,1.7vw,17px);line-height:1.7;padding:10px 0 10px 26px;position:relative;border-bottom:1px solid var(--line)}
+  #whyGrandlab li:before{content:"";position:absolute;left:4px;top:19px;width:8px;height:8px;background:var(--gold-dim);border-radius:50%}
   .h2{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(30px,5vw,54px);line-height:1.1;margin-bottom:22px}
   .lead{color:var(--muted);font-size:clamp(15px,2vw,17px);max-width:600px;font-weight:300}
 
@@ -190,6 +199,31 @@
   <h2 class="h2" data-c="pi_title">Protecting your investment</h2>
   <p class="lead" data-c="pi_text">Your car is more than transport — it's an investment worth protecting. Our full range of services is designed to keep it performing, protected and looking its very best, year after year.</p>
   <a class="btn btn-brand" href="services.html"><span class="drop" aria-hidden="true"></span><span class="lbl">See Our Services</span><i class="ti ti-arrow-right arw"></i></a>
+</section>
+
+<!-- WHAT WE DO -->
+<section class="band" id="whatWeDo">
+  <div class="eyebrow2">What We Do</div>
+  <h2 class="h2">Protection, tint, wrap and detailing</h2>
+  <p class="lead">Everything for your car, under one roof at PJS 13, Petaling Jaya.</p>
+  <div class="wwd-grid">
+    <a class="wwd-card" href="services.html"><h3>Ceramic coating in Petaling Jaya</h3><p>Gyeon and Koch Chemie ceramic coatings, applied after decontamination and paint preparation. Dirt sticks less and washing is easier. Backed by Grandlab e-Warranty.</p></a>
+    <a class="wwd-card" href="services.html"><h3>Paint protection film (PPF)</h3><p>AXFilm and ONE+ film, installed by our in-house team. Precut patterns on selected models, with a 10mm allowance tucked into the panel edge so a dirt line does not build up. Registered AXFilm e-warranty on every AXFilm job.</p></a>
+    <a class="wwd-card" href="services.html"><h3>Window tint</h3><p>AXFilm tint in ceramic and sputtered options, for a cooler cabin and more privacy. Covered by the manufacturer's warranty.</p></a>
+    <a class="wwd-card" href="services.html"><h3>Wrapping and colour change</h3><p>KTN and NAKA colour change film, for a full wrap or a partial change.</p></a>
+    <a class="wwd-card" href="services.html"><h3>Detailing and polish</h3><p>Car wash, polish and interior detailing, using Koch Chemie products.</p></a>
+  </div>
+</section>
+
+<!-- WHY GRANDLAB -->
+<section class="band" id="whyGrandlab">
+  <div class="eyebrow2">Why Grandlab</div>
+  <h2 class="h2">Why owners choose Grandlab</h2>
+  <ul>
+    <li>GYEON certified detailer, Koch Chemie authorised detailer and AXFilm authorised installer.</li>
+    <li>Registered AXFilm e-warranty, so your warranty sits with the manufacturer and not only with us.</li>
+    <li>Done by our in-house team, in our own workshop in PJS 13.</li>
+  </ul>
 </section>
 
 <!-- OUR WORKSHOP -->

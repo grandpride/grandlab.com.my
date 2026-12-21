@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Grandlab Wash Card</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0a0a0a;color:#f4f4f0;font:300 16px/1.6 -apple-system,'Work Sans',system-ui,sans-serif;text-align:center;padding:24px}
+  a{color:#F5C518;font-weight:600}
+</style>
+</head>
+<body>
+<p>Opening your Grandlab wash card…<br><a id="go" href="https://api.grandlab.com.my/wallet">Tap here if it does not open</a></p>
+<script>
+/* Sends the NFC sticker / QR (grandlab.com.my/wallet?s=nfc) to the wash card page. Keeps the ?s= tag so we can see which one was used. */
+(function(){
+  var q=''; try{ q=location.search||''; }catch(e){}
+  var to='https://api.grandlab.com.my/wallet'+q;
+  var a=document.getElementById('go'); if(a) a.href=to;
+  location.replace(to);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://api.grandlab.com.my/wallet"></noscript>
+</body>
+</html>

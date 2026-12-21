@@ -8,8 +8,8 @@
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Careers — GrandLab Detailing</title>
-<meta name="description" content="Apply for a job at GrandLab Detailing, Petaling Jaya.">
+<title>Careers — Grandlab Detailing</title>
+<meta name="description" content="Apply for a job at Grandlab Detailing, Petaling Jaya.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Iceland&family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://db.grandlab.com.my" crossorigin>
@@ -122,18 +122,18 @@
 </style>
 <link rel="canonical" href="https://www.grandlab.com.my/careers/role.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="GrandLab Detailing">
+<meta property="og:site_name" content="Grandlab Detailing">
 <meta property="og:locale" content="en_MY">
 <meta property="og:url" content="https://www.grandlab.com.my/careers/role.html">
-<meta property="og:title" content="Careers — GrandLab Detailing">
-<meta property="og:description" content="Apply for a job at GrandLab Detailing, Petaling Jaya.">
+<meta property="og:title" content="Careers — Grandlab Detailing">
+<meta property="og:description" content="Apply for a job at Grandlab Detailing, Petaling Jaya.">
 </head>
 <body class="cloak">
 <nav id="nav">
-  <a class="brand" href="/"><img src="/GRANDLAB_LOGO_HORIZON.png" alt="GrandLab" class="brand-logo"></a>
+  <a class="brand" href="/"><img src="/GRANDLAB_LOGO_HORIZON.png" alt="Grandlab" class="brand-logo"></a>
   <div class="links" id="navLinks">
     <a href="/">Home</a><a href="/brand.html">Brand</a><a href="/services.html">Services</a>
-    <a href="/membership.html">GrandLab Membership Club</a><a href="/app.html">GrandLab App</a><a href="/faqs.html">FAQs</a><a href="/reviews.html">Reviews</a>
+    <a href="/membership.html">Grandlab Membership Club</a><a href="/app.html">Grandlab App</a><a href="/faqs.html">FAQs</a><a href="/reviews.html">Reviews</a>
     <a href="/about.html">About Us</a><a href="/contact.html">Contact Us</a><a href="/careers.html">Careers</a>
   </div>
   <button class="burger" id="burgerBtn" onclick="toggleNav()" aria-label="Menu"><span></span><span></span><span></span></button>
@@ -146,7 +146,7 @@
 <footer id="contact">
   <div class="foot-grid">
     <div>
-      <img src="/GRANDLAB_LOGO_HORIZON.png" alt="GrandLab" class="foot-logo" id="footLogo"
+      <img src="/GRANDLAB_LOGO_HORIZON.png" alt="Grandlab" class="foot-logo" id="footLogo"
            onerror="this.style.display='none';var w=document.getElementById('footWord');if(w)w.style.display='block'">
       <div class="brand" id="footWord" style="display:none">GRAND<span>LAB</span></div>
       <p>Petaling Jaya's one-stop garage — detailing, servicing &amp; modification. Detailing by GrandPride.</p>
@@ -165,7 +165,7 @@
       <div class="foot-h">Get In Touch</div>
       <div class="foot-row"><i class="ti ti-phone"></i><a id="footPhone" href="tel:+60129384313">+60 12-938 4313</a></div>
       <div class="foot-row"><i class="ti ti-brand-whatsapp"></i><a id="footWa" href="https://wa.me/60129384313" target="_blank" rel="noopener">WhatsApp</a></div>
-      <div class="foot-row"><i class="ti ti-shield-check"></i><a href="https://app.grandlab.com.my/gl-warranty.html" target="_blank" rel="noopener">Check GrandLab e-Warranty</a></div>
+      <div class="foot-row"><i class="ti ti-shield-check"></i><a href="https://app.grandlab.com.my/gl-warranty.html" target="_blank" rel="noopener">Check Grandlab e-Warranty</a></div>
     </div>
   </div>
   <div class="legal-links" style="text-align:center;padding:0 6vw 6px;font-size:13px;letter-spacing:.04em">
@@ -245,7 +245,7 @@ const payText=p=>p&&p.from_rm!=null&&p.to_rm!=null?rm(p.from_rm)+" to "+rm(p.to_
 async function getJSON(path){const r=await fetch(API+path,{headers:{"Accept":"application/json"}});let j=null;try{j=await r.json()}catch(e){}return{ok:r.ok,status:r.status,json:j}}
 
 const slug=(new URLSearchParams(location.search).get("r")||"").toLowerCase();
-const bad=()=>{document.title="Role not found — GrandLab Detailing";$("#rTitle").textContent="This role is not open";$("#rEyebrow").textContent="Careers";$("#role").innerHTML='<div class="state"><h2>This role is not open any more</h2><p>It may have been filled. <a href="/careers.html">See the roles that are open</a>.</p></div>'};
+const bad=()=>{document.title="Role not found — Grandlab Detailing";$("#rTitle").textContent="This role is not open";$("#rEyebrow").textContent="Careers";$("#role").innerHTML='<div class="state"><h2>This role is not open any more</h2><p>It may have been filled. <a href="/careers.html">See the roles that are open</a>.</p></div>'};
 const list=(t,a)=>a&&a.length?'<section class="sec"><h2>'+esc(t)+'</h2><ul>'+a.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul></section>":"";
 function jsonLd(x){
   /* Only when the pay is shown: a posting with no pay is left out of Google job listings on purpose. */
@@ -253,7 +253,7 @@ function jsonLd(x){
   const html=[x.summary?"<p>"+esc(x.summary)+"</p>":"",...[["What you will do",x.do],["What we are looking for",x.bring],["Nice to have",x.nice],["What we offer",x.offer]].filter(s=>s[1]&&s[1].length).map(s=>"<h3>"+esc(s[0])+"</h3><ul>"+s[1].map(i=>"<li>"+esc(i)+"</li>").join("")+"</ul>")].join("");
   const d={"@context":"https://schema.org","@type":"JobPosting",title:x.title,description:html,datePosted:x.posted_at?new Date(x.posted_at).toISOString().slice(0,10):undefined,
     employmentType:{full_time:"FULL_TIME",part_time:"PART_TIME",contract:"CONTRACTOR"}[x.type]||"OTHER",
-    hiringOrganization:{"@type":"Organization",name:"GrandLab Detailing",sameAs:"https://www.grandlab.com.my/"},
+    hiringOrganization:{"@type":"Organization",name:"Grandlab Detailing",sameAs:"https://www.grandlab.com.my/"},
     jobLocation:{"@type":"Place",address:{"@type":"PostalAddress",addressLocality:"Petaling Jaya",addressRegion:"Selangor",addressCountry:"MY"}},
     baseSalary:{"@type":"MonetaryAmount",currency:"MYR",value:{"@type":"QuantitativeValue",minValue:pay.from_rm,maxValue:pay.to_rm,unitText:"MONTH"}}};
   const s=document.createElement("script");s.type="application/ld+json";s.textContent=JSON.stringify(d).replace(/</g,"\\u003c");document.head.appendChild(s);
@@ -306,7 +306,7 @@ function wire(x){
     if(r.status===404){bad();return}
     if(!r.ok||!r.json||r.json.ok!==true||!r.json.role){$("#role").innerHTML='<div class="state"><h2>We could not load this role</h2><p>Please try again in a moment.</p></div>';return}
     const x=r.json.role,c=r.json.consent||{en:"",bm:""};
-    document.title=x.title+" — Careers at GrandLab Detailing";
+    document.title=x.title+" — Careers at Grandlab Detailing";
     const can=document.querySelector('link[rel="canonical"]');if(can)can.href="https://www.grandlab.com.my/careers/role.html?r="+encodeURIComponent(x.slug);
     const md=document.querySelector('meta[name="description"]');if(md&&x.summary)md.content=x.summary;
     $("#rTitle").textContent=x.title;$("#rEyebrow").textContent=x.team||"Careers";

@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <base href="/">
+<script>/* Links from the old website go to Services. Anything else still shows "Page not found". */
+if(/^\/(booking-calendar|service-page)(\/|$)|^\/windowtreatment\/?$/i.test(location.pathname)){window.GL_REDIRECT=1;location.replace("/services.html"+location.search);}</script>
 <meta name="robots" content="noindex">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
